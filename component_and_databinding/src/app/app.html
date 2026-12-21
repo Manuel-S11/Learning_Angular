@@ -1,0 +1,39 @@
+<div class="flex flex-col bg-blue-200 p-4">
+  <app-cockpit
+    (serverCreated) = "onServerAdded($event)"
+    (blueprintCreated) = "onBlueprintAdded($event)"
+  >
+
+  </app-cockpit>
+
+  <hr class="my-4 border-gray-400">
+
+  <div class="flex flex-wrap">
+    <div class="w-full">
+      <!-- Structural directive (*ngFor) applied directly on a custom component -->
+      <app-server-element
+        *ngFor="let serverElement of serverElements"
+        [srvElement]="serverElement">
+      </app-server-element>
+    </div>
+  </div>
+<!--  <div class="flex flex-wrap">-->
+<!--    <div class="w-full">-->
+<!--      @for (serverElement of serverElements; track serverElement.name) {-->
+<!--        <app-server-element-17 [element]="serverElement"></app-server-element-17>-->
+<!--      }-->
+<!--    </div>-->
+
+<!--  </div>-->
+
+<!--  <div class="flex flex-wrap">-->
+<!--    <div class="w-full">-->
+<!--      @for (serverElement of serverElements; track serverElement.name) {-->
+<!--        <app-server-element-19-->
+<!--          [element]="serverElement"-->
+<!--          srvLabel="Primary Cluster"-->
+<!--          highlighted />-->
+<!--      }-->
+<!--    </div>-->
+<!--  </div>-->
+</div>

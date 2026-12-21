@@ -1,0 +1,21 @@
+<h3> Angular 17</h3>
+
+<div class="mt-5 mb-4 overflow-hidden
+rounded-md border border-amber-50 bg-amber-200 shadow-sm">
+
+  <div class="border-b border-gray-300
+  bg-gray-100 px-4 py-2.5 font-medium text-gray-800">
+    {{ element.name }}
+  </div>
+
+  <div class="p-4 text-gray-700">
+    <p>
+      @if (element.type === 'Server') {
+        <strong style="color: red">{{ element.content }}</strong>
+      } @else if (element.type === 'Fruit') {
+        <em>{{ element.content }}</em>
+      }
+    </p>
+  </div>
+</div>
+

@@ -1,0 +1,60 @@
+
+<h2>{{title | titlecase}}</h2>
+<h2>{{title | uppercase}}</h2>
+
+<h3>{{price | number:'1.2-2'}}</h3>
+<h3>{{rate | percent}}</h3>
+<h3>{{rate | percent:'1.2-3'}}</h3>
+
+{{student | json}}
+<!--keyValue -->
+@for (stu of (student | keyvalue); track stu.key) {
+
+  @if (stu.key === 'address') {
+    @for (add of (stu.value | keyvalue); track add.key) {
+      <p>{{ add.key }} : {{ add.value }}</p>
+    }
+  } @else{
+  <p>{{ stu.key }} : {{ stu.value }}</p>
+  }
+}
+<hr/>
+<div>
+  @for (book of (books| slice:0:3);track book.id){
+    <p>{{book}}</p>
+  }
+</div>
+<p>
+  Book Status: {{ status | statusLabel }}
+<p>{{ description | truncatePipe:15:' read more' }}</p>
+
+<div class="space-y-4">
+
+  @for (book of books; track book.id) {
+
+    <div class="border rounded-lg p-4">
+
+      <h2 class="font-bold">
+        {{ book.title | uppercase }}
+      </h2>
+
+      <p>
+        Price:
+        {{ book.price | currency:'MMK':'code' }}
+      </p>
+
+      <p>
+        Status:
+        {{ book.status | statusLabel }}
+      </p>
+
+      <p>
+        Created:
+        {{ book.createdAt | date:'mediumDate' }}
+      </p>
+
+    </div>
+
+  }
+
+</div>

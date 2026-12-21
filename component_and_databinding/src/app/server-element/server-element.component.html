@@ -1,0 +1,19 @@
+<div class="mb-4 overflow-hidden rounded-md border border-gray-300 bg-white shadow-sm">
+  <!-- err Property 'element' does not exist on type 'ServerElementComponent' -->
+  <div class="border-b border-gray-300 bg-gray-100 px-4 py-2.5 font-medium text-gray-800">
+    {{ element.name }}
+  </div>
+
+  <div class="p-4 text-gray-700">
+    <p>
+      <strong *ngIf="element.type === 'Server'"
+              class="font-bold text-red-600">
+        {{ element.content }}
+      </strong>
+      <em *ngIf="element.type === 'Cool'"
+          class="italic font-bold text-amber-600">
+        {{ element.content }}
+      </em>
+    </p>
+  </div>
+</div>
