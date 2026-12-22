@@ -1,12 +1,13 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { NgForOf, NgIf } from '@angular/common';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [NgIf, NgForOf],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager
 })
 export class App {
-  protected readonly title = signal('angular-component-hooks-practice');
+
 }

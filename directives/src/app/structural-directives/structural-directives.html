@@ -1,0 +1,96 @@
+<ul class="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white text-sm text-gray-900">
+
+  <ng-container *ngIf="onlyOddForV9">
+<!--    <li-->
+<!--      class="px-4 py-3 first:rounded-t-lg last:rounded-b-lg"-->
+<!--      *ngFor="let odd of oddNumbers; trackBy: trackByNumber">-->
+<!--      {{ odd }}-->
+<!--    </li>-->
+    <li
+      class="px-4 py-3 first:rounded-t-lg last:rounded-b-lg"
+      *ngFor="let odd of oddNumbers; trackBy: trackByNumber"
+      [ngClass] = "{'odd-color': odd %2 !== 0}"
+    [ngStyle] = "{backgroundColor:odd % 2 !== 0 ? 'yellow' : 'transparent'}">
+      {{ odd }}
+    </li>
+  </ng-container>
+  <ng-container *ngIf="!onlyOddForV9">
+<!--    <li-->
+<!--      class="px-4 py-3 first:rounded-t-lg last:rounded-b-lg"-->
+<!--      *ngFor="let even of evenNumbers; trackBy: trackByNumber">-->
+<!--      {{ even }}-->
+<!--    </li>-->
+<!--    <li-->
+<!--      class="px-4 py-3 first:rounded-t-lg last:rounded-b-lg"-->
+<!--      *ngFor="let even of evenNumbers; trackBy: trackByNumber"-->
+<!--     [ngClass]="{'even-color': even % 2 === 0}"-->
+<!--      [ngStyle]="{backgroundColor:even % 2 === 0 ? 'black' :'transparent'}">-->
+<!--      {{ even }}-->
+<!--    </li>-->
+    <div *appUnlessDirective="onlyOdd()">
+      <li
+        class="px-4 py-3 first:rounded-t-lg last:rounded-b-lg"
+        *ngFor="let even of evenNumbers; trackBy: trackByNumber"
+        [ngClass]="{'even-color': even % 2 === 0}"
+        [ngStyle]="{backgroundColor:even % 2 === 0 ? 'black' :'transparent'}">
+        {{ even }}
+      </li>
+    </div>
+
+  </ng-container>
+</ul>
+
+<div>
+  <h2></h2>
+  @switch (value) {
+    @case (5) {
+      <p>5</p>
+    }
+    @case (10) {
+      <p>10</p>
+    }
+    @default {
+      <p>beyond the limit</p>
+    }
+  }
+</div>
+<h1>V 19</h1>
+<button
+  class="w-fit bg-emerald-700 text-gray-200 border rounded-2xl py-2 px-4 m-0"
+  (click) = "dataChanger()">{{textData}}</button>
+
+<hr class="my-5"/>
+
+<div [ngClass]="boxClasses()" [ngStyle]="boxStyles()" class="card">
+  Status Box (Object Syntax)
+</div>
+
+<!-- Controls -->
+<button (click)="toggleActive()"
+class="mb-6 cursor-pointer rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-white mx-5">Toggle Active</button>
+<button (click)="toggleError()"
+        class="mb-6 cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white mx-5">Toggle Error</button>
+<button (click)="increaseFont()"
+        class="mb-6 cursor-pointer rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white">Increase Font</button>
+
+<div class="mx-auto max-w-2xl px-4 py-6">
+  <button
+    type="button"
+    (click)="onlyOdd.set(!onlyOdd())"
+    class="mb-6 cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+  >
+    Only show odd numbers
+  </button>
+
+  <ul class="divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white text-sm text-gray-900">
+    @for (num of visibleNumbers(); track num) {
+      <li class="px-4 py-3 first:rounded-t-lg last:rounded-b-lg">
+        {{ num }}
+      </li>
+    } @empty {
+      <li class="px-4 py-3 text-gray-500 first:rounded-t-lg last:rounded-b-lg">
+        No numbers available.
+      </li>
+    }
+  </ul>
+</div>

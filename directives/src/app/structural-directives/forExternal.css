@@ -1,0 +1,14 @@
+.card {
+  border-style: solid;
+  border-color: #ccc;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+}
+.bg-green { background-color: #d4edda; }
+.bg-red { background-color: #f8d7da; }
+.text-muted { color: #6c757d; }
+.active-border { border: 2px solid green; }
+
+
+.odd-color{ color: red; font-weight: bold; }
+.even-color{ color: green; font-weight: bold; }
