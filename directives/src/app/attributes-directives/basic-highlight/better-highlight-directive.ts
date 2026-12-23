@@ -42,7 +42,7 @@ export class BetterHighlightDirective implements OnInit {
 
   bgColor = signal('transparent');
   isHighlighted = signal(false);
-  @HostListener('mouseente') onMouseEnter1() {
+  @HostListener('mouseenter') onMouseEnter1() {
     // this.render.setStyle(this.el.nativeElement, 'background-color', 'yellow');
     this.backgroundColor = this.defaultColor;
   }

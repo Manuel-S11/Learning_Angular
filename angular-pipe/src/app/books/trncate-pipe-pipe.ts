@@ -11,7 +11,6 @@ export class TruncatePipePipe implements PipeTransform {
     if (value.length <= limit) {
       return value;
     }
-
     return value.slice(0, limit) + suffix;
   }
 }

@@ -67,7 +67,7 @@ export class Books {
   //AsyncPipe သည် Observable သို့မဟုတ် Promise မှာ ရရှိလာတဲ့ နောက်ဆုံး Value ကို Template မှာ အသုံးပြုနိုင်အောင် လုပ်ပေးတဲ့ Pipe ဖြစ်ပါတယ်။
 
   status = 'available';
-  description = 'dataB';
+  description = 'dataBfdfffffffffffffffffffffff';
 }
 
 

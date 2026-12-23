@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { NgClass, NgForOf, NgIf, NgStyle, NgSwitch } from '@angular/common';
 import { UnlessDirective } from '../attributes-directives/basic-highlight/unless-directive';
+import { CustomLegacyStyle } from '../attributes-directives/basic-highlight/custom-legacy-style';
 
 @Component({
-  imports: [NgIf, NgForOf, NgStyle, NgClass, UnlessDirective, NgSwitch],
+  imports: [NgIf, NgForOf, NgStyle, NgClass, UnlessDirective, NgSwitch, CustomLegacyStyle],
   selector: 'app-structural-directives',
   styleUrls: ['./structural-directives.css', './forExternal.css'],
   templateUrl: './structural-directives.html',

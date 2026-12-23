@@ -6,6 +6,7 @@
 <!--      *ngFor="let odd of oddNumbers; trackBy: trackByNumber">-->
 <!--      {{ odd }}-->
 <!--    </li>-->
+<!--    ngClass and ngStyle-->
     <li
       class="px-4 py-3 first:rounded-t-lg last:rounded-b-lg"
       *ngFor="let odd of oddNumbers; trackBy: trackByNumber"
@@ -27,7 +28,8 @@
 <!--      [ngStyle]="{backgroundColor:even % 2 === 0 ? 'black' :'transparent'}">-->
 <!--      {{ even }}-->
 <!--    </li>-->
-    <div *appUnlessDirective="onlyOdd()">
+    <div *appUnlessDirective="onlyOddForV9">
+      <h1>Modern Custom Directives</h1>
       <li
         class="px-4 py-3 first:rounded-t-lg last:rounded-b-lg"
         *ngFor="let even of evenNumbers; trackBy: trackByNumber"
@@ -36,12 +38,22 @@
         {{ even }}
       </li>
     </div>
-
+    <div *appCustomLegacyStyle="onlyOddForV9">
+      <h1>Legacy Custom Directives</h1>
+      <li
+        class="px-4 py-3 first:rounded-t-lg last:rounded-b-lg"
+        *ngFor="let even of evenNumbers; trackBy: trackByNumber"
+        [ngClass]="{'even-color': even % 2 === 0}"
+        [ngStyle]="{backgroundColor:even % 2 === 0 ? 'purple' :'transparent',
+        color:'white'}">
+        {{ even }}
+      </li>
+    </div>
   </ng-container>
 </ul>
 
 <div>
-  <h2></h2>
+  <h2>Modern swtich</h2>
   @switch (value) {
     @case (5) {
       <p>5</p>
