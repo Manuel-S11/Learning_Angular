@@ -1,0 +1,31 @@
+<div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+  <div>
+    <div
+      class="divide-y divide-gray-200 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm"
+    >
+      @for (server of servers; track server.id) {
+        <a
+          href="#"
+          class="flex items-center justify-between px-4 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-blue-600"
+        >
+          <span>{{ server.name }}</span>
+          <span
+            class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium"
+            [class.bg-emerald-50]="server.status === 'online'"
+            [class.text-emerald-700]="server.status === 'online'"
+            [class.bg-rose-50]="server.status === 'offline'"
+            [class.text-rose-700]="server.status === 'offline'"
+          >
+            {{ server.status }}
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+
+  <div class="space-y-6">
+    <app-edit-server />
+    <hr class="border-gray-200" />
+    <app-server />
+  </div>
+</div>
