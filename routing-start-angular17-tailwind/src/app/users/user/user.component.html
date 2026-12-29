@@ -2,3 +2,13 @@
   <p>User with ID _ID_ loaded. {{user?.id}}</p>
   <p>User name is _NAME_{{user?.name}}</p>
 </div>
+
+<div>
+  <p>User with:: {{user1.id}}</p>
+  <p>User name:: {{user1.name}}</p>
+</div>
+
+<div class="my-4">
+  <a [routerLink]="['/users',10,'Manuel']"
+  class="rounded bg-fuchsia-700 text-white w-fit px-4 py-2 my-4">Load User</a>
+</div>
