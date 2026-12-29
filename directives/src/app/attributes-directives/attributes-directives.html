@@ -2,3 +2,33 @@
 <p appBetterHighlightDirective
    [defaultColor]="'yellow'"
    [highlightColor]="'green'">better directives</p>
+<!--<ng-template #viewChildData>-->
+<!--  <p basic-highlight>basic directives</p>-->
+<!--  <p appBetterHighlightDirective>better directives</p>-->
+<!--</ng-template>-->
+
+<!--<ng-container #viewContainer></ng-container>-->
+<!--<button (click)="createView()" class="bg-blue-500 w-fit px-4 rounded border py-3">-->
+<!--  Create View-->
+<!--</button>-->
+
+<!--<button (click)="destroyView()"-->
+<!--        class="bg-red-600 w-fit px-4 rounded border py-3">-->
+<!--  Destroy View-->
+<!--</button>-->
+
+<!--[defaultColor]="'yellow'" [highlightColor]="'green'"-->
+
+
+<h1>Practice</h1>
+<p basic-highlight-practice>Basic Highlight element with Renderer2</p>
+
+<div class="flex justify-center algin-center bg-amber-900 w-[700px] h-[300px] my-10">
+
+  <div class="w-80 rounded-lg text-center shadow-md"
+       basic-highlight-practice [defaultColor]="'black'" highlightColor="yellow">
+    <h2 class="text-xl font-bold text-gray-800">Centered Box</h2>
+    <p class="mt-2 text-gray-600">This div is centered both horizontally and vertically.</p>
+  </div>
+
+</div>

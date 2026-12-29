@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  ElementRef,
+  signal,
+  ViewChild,
+} from '@angular/core';
 import { NgClass, NgForOf, NgIf, NgStyle, NgSwitch } from '@angular/common';
 import { UnlessDirective } from '../attributes-directives/basic-highlight/unless-directive';
 import { CustomLegacyStyle } from '../attributes-directives/basic-highlight/custom-legacy-style';
@@ -11,6 +18,7 @@ import { CustomLegacyStyle } from '../attributes-directives/basic-highlight/cust
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export class StructuralDirectives {
+
   //Version 9 above
   onlyOddForV9 = false;
   oddNumbers: number[] = [1, 3, 5, 7, 9, 11];

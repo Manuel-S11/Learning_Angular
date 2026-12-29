@@ -1,0 +1,117 @@
+<div class="space-y-5">
+
+  <h2 class="text-xl font-bold">
+    Student Management
+  </h2>
+
+  <form
+    (ngSubmit)="onAddStudent()"
+    class="flex gap-3"
+  >
+
+    <input
+      type="text"
+      name="newName"
+      placeholder="Student Name"
+      [(ngModel)]="newName"
+      class="border p-2 rounded"
+    />
+
+    <input
+      type="email"
+      name="newEmail"
+      placeholder="Student Email"
+      [(ngModel)]="newEmail"
+      class="border p-2 rounded"
+    />
+
+    <button
+      type="submit"
+      class="bg-blue-600 text-white px-4 rounded"
+    >
+      Add Student
+    </button>
+
+  </form>
+
+  <div
+    *ngFor="let student of studentService.student"
+    class="border rounded p-4 mb-3"
+  >
+
+    <ng-container *ngIf="editingStudentId !== student.id">
+
+      <h3 class="font-bold">
+        {{ student.name }}
+      </h3>
+
+      <p>{{ student.email }}</p>
+
+      <button
+        type="button"
+        (click)="onStartEdit(student)"
+        class="text-white mr-3 border rounded bg-gray-400 px-3 py-1"
+      >
+        Edit
+      </button>
+
+      <button
+        type="button"
+        (click)="onDeleteStudent(student.id)"
+        class="text-red-500 mr-3 border-amber-950 rounded bg-gray-200 px-3 py-1"
+      >
+        Delete
+      </button>
+
+    </ng-container>
+
+    <ng-container *ngIf="editingStudentId === student.id">
+
+      <input
+        type="text"
+        name="editName"
+        [(ngModel)]="editName"
+        class="border p-2 mr-2"
+      />
+
+      <input
+        type="email"
+        name="editEmail"
+        [(ngModel)]="editEmail"
+        class="border p-2 mr-2"
+      />
+
+      <button
+        type="button"
+        (click)="onSaveEdit()"
+        class="text-green-600 mr-3"
+      >
+        Save
+      </button>
+
+      <button
+        type="button"
+        (click)="onCancelEdit()"
+        class="text-gray-600"
+      >
+        Cancel
+      </button>
+
+    </ng-container>
+
+  </div>
+
+
+<div>
+  @if (onRenderStudent().length > 0) {
+    <ul >
+      @for (student of onRenderStudent(); track student.id) {
+
+        <li>{{student.name}}</li>
+        <li>{{student.email}}</li>
+      }
+    </ul>
+  }
+</div>
+
+</div>

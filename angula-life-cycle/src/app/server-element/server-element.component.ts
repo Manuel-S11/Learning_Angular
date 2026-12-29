@@ -70,7 +70,7 @@ export class ServerElementComponent
     console.log('ngAfterContentInit is called ');
   }
   ngAfterContentChecked() {
-    console.log('ngAfterContentChecked is called ');
+    console.log('ngAfterContentChecked is called:: ');
   }
   ngAfterViewInit() {
     console.log('ngAfterViewInit is called ');

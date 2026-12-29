@@ -1,0 +1,109 @@
+<div class="space-y-5">
+
+  <h2 class="text-xl font-bold">
+    Course Management
+  </h2>
+  <form (ngSubmit)="onAddCourse()">
+
+    <input type="text"
+          name="newCode"
+          placeholder="Course Code"
+          [(ngModel)]="newCode"
+          class="border p-2 rounded">
+
+    <input type="text"
+           name="newTitle"
+           placeholder="Course Title"
+           [(ngModel)]="newTitle"
+           class="border p-2 rounded">
+
+    <input type="text"
+           name="newDescription"
+           placeholder="Course Description"
+           [(ngModel)]="newDescription"
+           class="border p-2 rounded">
+
+    <input type="text"
+           name="newInstructor"
+           placeholder="Course Instructor"
+           [(ngModel)]="newInstructor"
+           class="border p-2 rounded">
+    <button type="submit"
+            class="bg-green-600 text-white px-4 py-2 rounded border mx-4">
+      Add Course
+    </button>
+
+  </form>
+
+  <div>
+
+  </div>
+
+  @for (course of this.courseService.courses; track course.id) {
+    <div>
+      @if (editingCourseId !== course.id) {
+        <ng-container>
+          <h3 class="font-bold">
+            {{course.code}}
+          </h3>
+          <p>{{course.title}}</p>
+          <button
+          type="button"
+          (click)="onStartEdit(course)"
+          class="text-blue-600 mr-3">Edit</button>
+
+          <button
+          type="button"
+          (click)="onDeleteCourse(course.id)"
+          class="text-red-600 mr-3">Delete</button>
+        </ng-container>
+      } @else {
+        <ng-container>
+          <input
+            type="text"
+            name="editCode"
+            [(ngModel)]="editCode"
+            class="border p-2 mr-2"
+          />
+
+          <input
+            type="text"
+            name="editTitle"
+            [(ngModel)]="editTitle"
+            class="border p-2 mr-2"
+          />
+          <input type="text"
+                 name="editDescription"
+                 [(ngModel)]="editDescription"
+                 class="border p-2 rounded">
+
+          <input type="text"
+                 name="editInstructors"
+                 [(ngModel)]="editInstructor"
+                 class="border p-2 rounded">
+          <button
+          type="button"
+          (click)="onSaveEdit()"
+          class="text-green-600 border rounded ml-2 mr-1 py-1 px-2">
+            save
+          </button>
+          <button
+          type="button"
+          (click)="onCancelEdit()"
+          class="text-gray-600 border rounded mx-1 py-1 px-2">
+            cancel
+          </button>
+        </ng-container>
+      }
+    </div>
+  }
+
+  <div>
+    @for (course of onRenderCourse(); track course.id) {
+      <p>{{course.code}}</p>
+      <p>{{course.title}}</p>
+      <hr>
+    }
+  </div>
+
+</div>
