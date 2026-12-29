@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import { User } from '../users.component';
+import {ActivatedRoute} from "@angular/router";
 
 @Component({
   selector: 'app-user',
@@ -7,6 +8,16 @@ import { User } from '../users.component';
   templateUrl: './user.component.html',
   styleUrl: './user.component.css',
 })
-export class UserComponent {
+export class UserComponent implements OnInit {
+
   user?: User;
+  private route:ActivatedRoute = inject(ActivatedRoute);
+
+  ngOnInit() {
+    this.user = {
+          id:this.route.snapshot.params['id'],
+          name:this.route.snapshot.params['name'],
+    }
+  }
+
 }

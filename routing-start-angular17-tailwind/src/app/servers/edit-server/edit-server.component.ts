@@ -23,7 +23,7 @@ export class EditServerComponent implements OnInit {
     }
   }
 
-  onUpdateServer(): void {
+  onUpdateServer() {
     if (!this.server) {
       return;
     }

@@ -2,25 +2,26 @@
   <nav class="border-b border-gray-200" aria-label="Tabs">
     <ul class="-mb-px flex space-x-6">
       <li>
-        <a
-          href="#"
-          aria-current="page"
-          class="inline-block border-b-2 border-blue-600 px-1 py-3 text-sm font-medium text-blue-600"
-        >
+        <a [routerLink]="['/']"
+           routerLinkActive="active"
+           [routerLinkActiveOptions]="{exact:true}"
+           ariaCurrentWhenActive="page"
+          class="inline-block px-1 py-3 text-sm font-medium ">
           Home
         </a>
       </li>
+      <!-- href="/servers"-->
       <li>
-        <a
-          href="#"
+        <a [routerLink]="['servers']"
+           routerLinkActive="active"
           class="inline-block border-b-2 border-transparent px-1 py-3 text-sm font-medium text-gray-500 transition-colors hover:border-gray-300 hover:text-gray-700"
         >
           Servers
         </a>
       </li>
       <li>
-        <a
-          href="#"
+        <a [routerLink] = "['users']"
+           routerLinkActive="active"
           class="inline-block border-b-2 border-transparent px-1 py-3 text-sm font-medium text-gray-500 transition-colors hover:border-gray-300 hover:text-gray-700"
         >
           Users
@@ -29,15 +30,23 @@
     </ul>
   </nav>
 
-  <section>
-    <app-home />
-  </section>
+<section>
+  <router-outlet>
 
-  <section>
-    <app-users />
-  </section>
+  </router-outlet>
+</section>
+<!--  <section>-->
+<!--    <h1>App Home</h1>-->
+<!--    <app-home />-->
+<!--  </section>-->
 
-  <section>
-    <app-servers />
-  </section>
+<!--  <section>-->
+<!--    <h1>App User</h1>-->
+<!--    <app-users />-->
+<!--  </section>-->
+
+<!--  <section>-->
+<!--    <h1>App Server</h1>-->
+<!--    <app-servers />-->
+<!--  </section>-->
 </div>
