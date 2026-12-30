@@ -11,8 +11,13 @@ export class HomeComponent {
 
   private readonly router  =  inject(Router);
 
-  onLoadServers() {
-        this.router.navigate(['/servers']);
+  onLoadServers(id:number) {
+        // this.router.navigate(['/servers']);
+    this.router.navigate(['/servers/server',id,'edit'],
+      {
+        queryParams:{allowEdit: '1'},
+        fragment:'loading',
+      });
   }
 
 }

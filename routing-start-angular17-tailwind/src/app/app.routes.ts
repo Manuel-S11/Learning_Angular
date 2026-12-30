@@ -3,18 +3,40 @@ import {HomeComponent} from "./home/home.component";
 import {UsersComponent} from "./users/users.component";
 import {ServersComponent} from "./servers/servers.component";
 import {UserComponent} from "./users/user/user.component";
+import {EditServerComponent} from "./servers/edit-server/edit-server.component";
+import {ServerComponent} from "./servers/server/server.component";
+import {PageNotFoundComponent} from "./page-not-found/page-not-found.component";
 
 export const routes: Routes = [
   {
     path: '', component: HomeComponent
   },
   {
-  path: 'users', component: UsersComponent
+  path: 'users', component: UsersComponent,
+    children: [
+      {
+        path:'user/:id/:name', component:UserComponent
+      }
+    ]
   },
   {
-    path:'users/:id/:name', component:UserComponent
+    path: 'servers', component: ServersComponent,
+    children: [
+      {
+        path: 'server/:id', component: ServerComponent
+      },
+      {
+        path: 'server/:id/edit', component:EditServerComponent
+      },{
+        path: 'server/edit', component:EditServerComponent
+      }
+    ]
   },
   {
-    path: 'servers', component: ServersComponent
+    path: 'not-found', component:PageNotFoundComponent
+  },
+  {
+    path: '**', redirectTo: '/not-found'
   }
+
 ];

@@ -4,8 +4,12 @@
       class="divide-y divide-gray-200 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm"
     >
       @for (server of servers; track server.id) {
+        <!--          [queryParams]="{allowEit : '1'}"-->
+          <!--          fragment = "loading"-->
         <a
-          routerLink="/servers"
+          [routerLink]="['server',server.id]"
+          [queryParams]="{allowEdit: '1'}"
+          fragment='loading'
           class="flex items-center justify-between px-4 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-blue-600"
         > Reload Page
           <span>{{ server.name }}</span>
@@ -27,8 +31,10 @@
 
 
   <div class="space-y-6">
-    <app-edit-server />
+    <router-outlet></router-outlet>
+<!--    <app-edit-server />-->
     <hr class="border-gray-200" />
-    <app-server />
+<!--    <app-server/>-->
   </div>
 </div>
+

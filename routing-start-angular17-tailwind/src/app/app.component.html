@@ -6,8 +6,9 @@
            routerLinkActive="active"
            [routerLinkActiveOptions]="{exact:true}"
            ariaCurrentWhenActive="page"
+           #route="routerLinkActive"
           class="inline-block px-1 py-3 text-sm font-medium ">
-          Home
+          Home {{route.isActive ? '(here)' : ''}}
         </a>
       </li>
       <!-- href="/servers"-->
@@ -29,12 +30,9 @@
       </li>
     </ul>
   </nav>
-
-<section>
   <router-outlet>
 
   </router-outlet>
-</section>
 <!--  <section>-->
 <!--    <h1>App Home</h1>-->
 <!--    <app-home />-->

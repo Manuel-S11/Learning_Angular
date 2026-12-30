@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Server, ServersService } from '../servers.service';
+import {ActivatedRoute, Router} from "@angular/router";
 
 @Component({
   selector: 'app-edit-server',
@@ -11,12 +12,18 @@ import { Server, ServersService } from '../servers.service';
 })
 export class EditServerComponent implements OnInit {
   private serversService = inject(ServersService);
+  private route:ActivatedRoute = inject(ActivatedRoute);
+
   server?: Server;
   serverName = '';
   serverStatus = '';
 
   ngOnInit(): void {
-    this.server = this.serversService.getServer(1);
+    // console.error(this.route.snapshot.queryParams);
+    // console.error(this.route.snapshot.fragment);
+    this.route.queryParams.subscribe();
+    this.route.fragment.subscribe();
+    this.server = this.serversService.getServerById(1);
     if (this.server) {
       this.serverName = this.server.name;
       this.serverStatus = this.server.status;

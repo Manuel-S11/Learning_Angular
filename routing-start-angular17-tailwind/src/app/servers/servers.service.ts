@@ -32,7 +32,7 @@ export class ServersService {
     return this.servers;
   }
 
-  getServer(id: number): Server | undefined {
+  getServerById(id: number): Server | undefined {
     return this.servers.find((s) => s.id === id);
   }
 

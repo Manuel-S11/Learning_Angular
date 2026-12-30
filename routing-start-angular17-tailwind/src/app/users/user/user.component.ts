@@ -17,9 +17,9 @@ export class UserComponent implements OnInit,OnDestroy {
   user?: User;
   private route:ActivatedRoute = inject(ActivatedRoute);
 
-  private readonly paramsSubscription!:Subscription;
+  private paramsSubscription!:Subscription;
 
-  user1!:{id:number, name:string};
+  user1?:{id:number, name:string};
 
   ngOnInit() {
     this.user = {
@@ -27,18 +27,23 @@ export class UserComponent implements OnInit,OnDestroy {
           name:this.route.snapshot.params['name'],
     }
 
-    this.user1 = {
-      id:this.route.snapshot.params['id'],
-      name:this.route.snapshot.params['name'],
-    }
-    this.route.params.pipe(
+    this.route.params.subscribe(
+      params => {
+        this.user1 = {
+          id:params['id'],
+          name:params['name'],
+        }
+      }
+    );
+     this.paramsSubscription = this.route.params.pipe(
       map(user => ({
         id:String(user['id']+1),
         name:String(user['name']),
       }))
-    ).subscribe(
-      user =>  this.user = user
-    )
+    ).subscribe({
+      next: (user) => this.user = user
+    })
+
   }
 
   ngOnDestroy() {

@@ -5,7 +5,7 @@
     >
       @for (user of users; track user.id) {
         <a
-          href="#"
+          [routerLink]="['user',user.id,user.name]"
           class="block px-4 py-3 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-blue-600"
         >
           {{ user.name }}
@@ -15,6 +15,6 @@
   </div>
 
   <div>
-    <app-user />
+    <router-outlet></router-outlet>
   </div>
 </div>
